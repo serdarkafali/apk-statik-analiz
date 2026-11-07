@@ -1,0 +1,117 @@
+APK-09: org.secuso.privacyfriendlynotes_105.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Notes
+Paket adı    : org.secuso.privacyfriendlynotes
+versionName  : 2.2.2   versionCode: 105
+
+İzinler (6 adet):
+   - android.permission.CAMERA
+   - android.permission.POST_NOTIFICATIONS
+   - android.permission.RECEIVE_BOOT_COMPLETED
+   - android.permission.RECORD_AUDIO
+   - android.permission.SCHEDULE_EXACT_ALARM
+   - org.secuso.privacyfriendlynotes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+
+Hassas / dikkat çeken izinler (3 adet):
+   ! android.permission.CAMERA  -> Kamera kullanımı
+   ! android.permission.RECEIVE_BOOT_COMPLETED  -> Cihaz açılınca otomatik başlama
+   ! android.permission.RECORD_AUDIO  -> Mikrofon ile ses kaydı
+
+Bileşenler (Manifest):
+  ACTIVITY (12 adet)
+     - org.secuso.privacyfriendlynotes.ui.SplashActivity  [exported=true]
+     - org.secuso.privacyfriendlynotes.ui.main.MainActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.notes.TextNoteActivity  [exported=true]
+     - org.secuso.privacyfriendlynotes.ui.notes.ChecklistNoteActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.manageCategories.ManageCategoriesActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.RecycleActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.notes.AudioNoteActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.notes.SketchActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.SettingsActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.HelpActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.AboutActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlynotes.ui.TutorialActivity  [exported=belirtilmemiş]
+  ACTIVITY-ALIAS (0 adet)
+  SERVICE (6 adet)
+     - org.secuso.privacyfriendlynotes.service.NotificationService  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.secuso.privacyfriendlynotes.backup.PFABackupService  [exported=true]  <-- arka plan bileşeni
+         actions: ['org.secuso.privacyfriendlybackup.api.pfa.PFAAuthService']
+     - androidx.work.impl.background.systemalarm.SystemAlarmService  [exported=false] (kütüphane)
+     - androidx.work.impl.background.systemjob.SystemJobService  [exported=true] (kütüphane)
+     - androidx.work.impl.foreground.SystemForegroundService  [exported=false] (kütüphane)
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+  RECEIVER (11 adet)
+     - org.secuso.privacyfriendlynotes.receiver.NotificationEventsReceiver  [exported=true]  <-- arka plan bileşeni  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED']
+         actions: ['android.intent.action.BOOT_COMPLETED', 'android.media.action.DISPLAY_NOTIFICATION', 'android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED']
+     - org.secuso.privacyfriendlynotes.receiver.NotificationReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.media.action.DISPLAY_NOTIFICATION']
+     - androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver  [exported=false] (kütüphane)
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy  [exported=false] (kütüphane)
+         actions: ['android.intent.action.ACTION_POWER_CONNECTED', 'android.intent.action.ACTION_POWER_DISCONNECTED']
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy  [exported=false] (kütüphane)
+         actions: ['android.intent.action.BATTERY_OKAY', 'android.intent.action.BATTERY_LOW']
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy  [exported=false] (kütüphane)
+         actions: ['android.intent.action.DEVICE_STORAGE_LOW', 'android.intent.action.DEVICE_STORAGE_OK']
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy  [exported=false] (kütüphane)  <-- TETİKLEYİCİ: ['android.net.conn.CONNECTIVITY_CHANGE']
+         actions: ['android.net.conn.CONNECTIVITY_CHANGE']
+     - androidx.work.impl.background.systemalarm.RescheduleReceiver  [exported=false] (kütüphane)  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED']
+         actions: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.TIME_SET', 'android.intent.action.TIMEZONE_CHANGED']
+     - androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver  [exported=false] (kütüphane)
+         actions: ['androidx.work.impl.background.systemalarm.UpdateProxies']
+     - androidx.work.impl.diagnostics.DiagnosticsReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.work.diagnostics.REQUEST_DIAGNOSTICS']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (1 adet)
+     - androidx.core.content.FileProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 48 sınıf (3 tanesi uygulamanın kendi kodu)
+     - org.secuso.privacyfriendlynotes.ui.main.MainActivity   [smali: smali_classes3/org/secuso/privacyfriendlynotes/ui/main/MainActivity.smali]
+     - org.secuso.privacyfriendlynotes.ui.notes.BaseNoteActivity   [smali: smali_classes3/org/secuso/privacyfriendlynotes/ui/notes/BaseNoteActivity.smali]
+     - org.secuso.privacyfriendlynotes.ui.notes.TextNoteActivity   [smali: smali_classes3/org/secuso/privacyfriendlynotes/ui/notes/TextNoteActivity.smali]
+  ContactsContract: toplam 1 sınıf (0 tanesi uygulamanın kendi kodu)
+     - com.bumptech.glide.load.data.StreamLocalUriFetcher (kütüphane)   [smali: smali/com/bumptech/glide/load/data/StreamLocalUriFetcher.smali]
+  HttpURLConnection: toplam 3 sınıf (0 tanesi uygulamanın kendi kodu)
+     - com.bumptech.glide.load.data.HttpUrlFetcher (kütüphane)   [smali: smali/com/bumptech/glide/load/data/HttpUrlFetcher.smali]
+     - com.bumptech.glide.load.data.HttpUrlFetcher$DefaultHttpUrlConnectionFactory (kütüphane)   [smali: smali/com/bumptech/glide/load/data/HttpUrlFetcher$DefaultHttpUrlConnectionFactory.smali]
+     - com.bumptech.glide.load.data.HttpUrlFetcher$HttpUrlConnectionFactory (kütüphane)   [smali: smali/com/bumptech/glide/load/data/HttpUrlFetcher$HttpUrlConnectionFactory.smali]
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 2 bulgu | kütüphanelerde: 4 bulgu
+   [UZUN_METIN] settings_color_category_always_background
+          dosya: smali_classes3/org/secuso/privacyfriendlynotes/backup/BackupRestorer.smali
+   [UZUN_METIN] settings_import_text_title_file_first_line
+          dosya: smali_classes3/org/secuso/privacyfriendlynotes/backup/BackupRestorer.smali
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://issuetracker.google.com/issues/new?component=413107&template=1096568   (smali/androidx/room/AutoCloser.smali)
+   [URL] https://developer.android.com/training/data-storage/room/migrating-db-versions#export-schema   (smali/androidx/room/testing/MigrationTestHelper.smali)
+   [URL] https://developer.android.com/training/articles/direct-boot   (smali/androidx/work/impl/utils/ForceStopRunnable.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.secuso.privacyfriendlynotes  | izin sayısı: 6
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 80008
+Androguard ile DEX'te bulunan URL sayısı: 3
+   https://developer.android.com/training/articles/direct-boot
+   https://developer.android.com/training/data-storage/room/migrating-db-versions#export-schema
+   https://issuetracker.google.com/issues/new?component=413107&template=1096568
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.secuso.privacyfriendlynotes_105.apk"
+   aapt dump permissions "org.secuso.privacyfriendlynotes_105.apk"
+   apktool d -f "org.secuso.privacyfriendlynotes_105.apk" -o "org.secuso.privacyfriendlynotes_105_analiz"

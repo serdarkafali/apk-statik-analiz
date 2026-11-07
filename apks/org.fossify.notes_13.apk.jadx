@@ -1,0 +1,36 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.fossify.notes_13.apk"
+  ],
+  "treeExpansionsV2": [],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.fossify.notes.receivers.BootCompletedReceiver",
+      "subPath": "0",
+      "caret": 531,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.fossify.notes_13-66cebc4f7d0b4ab262afc6dc559aed3c",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "BootCompletedReceiver"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

@@ -1,0 +1,212 @@
+APK-03: org.fossify.contacts_13.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Contacts
+Paket adı    : org.fossify.contacts
+versionName  : 1.6.0   versionCode: 13
+
+İzinler (9 adet):
+   - android.permission.CALL_PHONE
+   - android.permission.GET_ACCOUNTS
+   - android.permission.READ_CONTACTS
+   - android.permission.READ_SYNC_SETTINGS
+   - android.permission.RECEIVE_BOOT_COMPLETED
+   - android.permission.WAKE_LOCK
+   - android.permission.WRITE_CONTACTS
+   - android.permission.WRITE_EXTERNAL_STORAGE
+   - org.fossify.android.permission.WRITE_GLOBAL_SETTINGS
+
+Hassas / dikkat çeken izinler (6 adet):
+   ! android.permission.CALL_PHONE  -> Kullanıcıya sormadan arama yapma
+   ! android.permission.GET_ACCOUNTS  -> Cihazdaki hesapları listeleme
+   ! android.permission.READ_CONTACTS  -> Kişi listesine erişim
+   ! android.permission.RECEIVE_BOOT_COMPLETED  -> Cihaz açılınca otomatik başlama
+   ! android.permission.WRITE_CONTACTS  -> Kişi listesini değiştirme
+   ! android.permission.WRITE_EXTERNAL_STORAGE  -> Depolamaya yazma
+
+Bileşenler (Manifest):
+  ACTIVITY (15 adet)
+     - org.fossify.contacts.activities.SplashActivity  [exported=false]
+     - org.fossify.contacts.activities.MainActivity  [exported=true]
+     - org.fossify.contacts.activities.SettingsActivity  [exported=true]
+     - org.fossify.contacts.activities.GroupContactsActivity  [exported=false]
+     - org.fossify.contacts.activities.ViewContactActivity  [exported=true]
+     - org.fossify.contacts.activities.EditContactActivity  [exported=true]
+     - org.fossify.contacts.activities.InsertOrEditContactActivity  [exported=true]
+     - org.fossify.commons.activities.AboutActivity  [exported=false]
+     - org.fossify.commons.activities.CustomizationActivity  [exported=false]
+     - org.fossify.commons.activities.ContributorsActivity  [exported=false]
+     - org.fossify.commons.activities.FAQActivity  [exported=false]
+     - org.fossify.commons.activities.LicenseActivity  [exported=false]
+     - org.fossify.commons.activities.ManageBlockedNumbersActivity  [exported=false]
+     - org.fossify.commons.activities.DonationActivity  [exported=false]
+     - org.fossify.commons.activities.AppLockActivity  [exported=false]
+  ACTIVITY-ALIAS (19 adet)
+     - org.fossify.contacts.activities.SplashActivity.Grey_black  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Blue_grey  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Brown  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Deep_orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Amber  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Yellow  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Lime  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Light_green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Teal  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Cyan  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Light_blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Indigo  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Deep_purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Pink  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.contacts.activities.SplashActivity.Red  [exported=true]
+         actions: ['android.intent.action.MAIN']
+  SERVICE (1 adet)
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+  RECEIVER (4 adet)
+     - org.fossify.contacts.receivers.BootCompletedReceiver  [exported=true]  <-- arka plan bileşeni  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.QUICKBOOT_POWERON', 'com.htc.intent.action.QUICKBOOT_POWERON']
+         actions: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.QUICKBOOT_POWERON', 'com.htc.intent.action.QUICKBOOT_POWERON', 'android.intent.action.MY_PACKAGE_REPLACED']
+     - org.fossify.contacts.receivers.AutomaticBackupReceiver  [exported=false]  <-- arka plan bileşeni
+     - org.fossify.commons.receivers.FossifyBroadcastReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['org.fossify.android.GLOBAL_CONFIG_UPDATED']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (3 adet)
+     - androidx.core.content.FileProvider  [exported=false] (kütüphane)
+     - org.fossify.contacts.contentproviders.MyContactsContentProvider  [exported=true]
+     - androidx.startup.InitializationProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 44 sınıf (14 tanesi uygulamanın kendi kodu)
+     - org.fossify.commons.activities.CustomizationActivity   [smali: smali/org/fossify/commons/activities/CustomizationActivity.smali]
+     - org.fossify.commons.activities.ManageBlockedNumbersActivity   [smali: smali/org/fossify/commons/activities/ManageBlockedNumbersActivity.smali]
+     - org.fossify.commons.activities.b   [smali: smali/org/fossify/commons/activities/b.smali]
+     - org.fossify.commons.extensions.O   [smali: smali/org/fossify/commons/extensions/O.smali]
+     - org.fossify.commons.extensions.W   [smali: smali/org/fossify/commons/extensions/W.smali]
+     - org.fossify.commons.extensions.Y   [smali: smali/org/fossify/commons/extensions/Y.smali]
+     - org.fossify.commons.extensions.a0   [smali: smali/org/fossify/commons/extensions/a0.smali]
+     - org.fossify.commons.extensions.d0   [smali: smali/org/fossify/commons/extensions/d0.smali]
+     - org.fossify.commons.extensions.z.1   [smali: smali/org/fossify/commons/extensions/z.1.smali]
+     - org.fossify.commons.helpers.K   [smali: smali/org/fossify/commons/helpers/K.smali]
+     - org.fossify.commons.helpers.Q   [smali: smali/org/fossify/commons/helpers/Q.smali]
+     - org.fossify.commons.helpers.Z   [smali: smali/org/fossify/commons/helpers/Z.smali]
+     - org.fossify.contacts.activities.EditContactActivity   [smali: smali_classes2/org/fossify/contacts/activities/EditContactActivity.smali]
+     - org.fossify.contacts.activities.SettingsActivity   [smali: smali_classes2/org/fossify/contacts/activities/SettingsActivity.smali]
+  ContactsContract: toplam 6 sınıf (5 tanesi uygulamanın kendi kodu)
+     - org.fossify.commons.extensions.W   [smali: smali/org/fossify/commons/extensions/W.smali]
+     - org.fossify.commons.helpers.K   [smali: smali/org/fossify/commons/helpers/K.smali]
+     - org.fossify.commons.helpers.Z   [smali: smali/org/fossify/commons/helpers/Z.smali]
+     - org.fossify.contacts.activities.InsertOrEditContactActivity   [smali: smali_classes2/org/fossify/contacts/activities/InsertOrEditContactActivity.smali]
+     - org.fossify.contacts.activities.ViewContactActivity   [smali: smali_classes2/org/fossify/contacts/activities/ViewContactActivity.smali]
+  HttpURLConnection: toplam 3 sınıf (0 tanesi uygulamanın kendi kodu)
+     - com.bumptech.glide.load.data.j (kütüphane)   [smali: smali/com/bumptech/glide/load/data/j.smali]
+     - com.bumptech.glide.load.data.j$a (kütüphane)   [smali: smali/com/bumptech/glide/load/data/j$a.smali]
+     - com.bumptech.glide.load.data.j$b (kütüphane)   [smali: smali/com/bumptech/glide/load/data/j$b.smali]
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 10 bulgu | kütüphanelerde: 14 bulgu
+   [URL] https://github.com/FossifyOrg/
+          dosya: smali/org/fossify/commons/activities/AboutActivity.smali
+   [URL] https://github.com/FossifyOrg
+          dosya: smali/org/fossify/commons/activities/AboutActivity.smali
+   [URL] https://www.fossify.org/policy/
+          dosya: smali/org/fossify/commons/activities/AboutActivity.smali
+   [URL] https://www.reddit.com/r/Fossify
+          dosya: smali/org/fossify/commons/activities/AboutActivity.smali
+   [URL] https://t.me/Fossify
+          dosya: smali/org/fossify/commons/activities/AboutActivity.smali
+   [URL] https://play.google.com/store/apps/details?id=
+          dosya: smali/org/fossify/commons/dialogs/m.1.smali
+   [URL] https://fossify.org/upgrade_to_pro
+          dosya: smali/org/fossify/commons/dialogs/U1.smali
+   [UZUN_METIN] application/windows-search-connector+xml
+          dosya: smali/org/fossify/commons/extensions/q0.smali
+   [UZUN_METIN] was_app_icon_customization_warning_shown
+          dosya: smali/org/fossify/commons/helpers/d.1.smali
+   [UZUN_METIN] was_custom_theme_switch_description_shown
+          dosya: smali/org/fossify/commons/helpers/d.1.smali
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#   (smali/F3/G.smali)
+   [URL] https://issuetracker.google.com/issues/new?component=413107&template=1096568   (smali/g2.1/b.smali)
+   [URL] https://youtrack.jetbrains.com/issue/KT-55980   (smali/k4.1/B.smali)
+   [URL] https://github.com/sponsors/FossifyOrg   (smali/O4/c0.1.smali)
+   [URL] https://liberapay.com/naveensingh   (smali/O4/c0.1.smali)
+   [URL] https://opencollective.com/fossify/donate?interval=month&amount=20   (smali/O4/c0.1.smali)
+   [URL] https://www.patreon.com/naveen3singh   (smali/O4/c0.1.smali)
+   [URL] https://paypal.me/naveen3singh   (smali/O4/c0.1.smali)
+   [URL] http://apache.org/xml/features/disallow-doctype-decl   (smali/Q3/k.smali)
+   [URL] http://xml.org/sax/features/external-general-entities   (smali/Q3/k.smali)
+   [URL] http://xml.org/sax/features/external-parameter-entities   (smali/Q3/k.smali)
+   [URL] http://apache.org/xml/features/nonvalidating/load-external-dtd   (smali/Q3/k.smali)
+   [URL] https://play.google.com/store/apps/dev?id=7297838378654322558   (smali/S4/e.smali)
+   [URL] https://goo.gle/compose-feedback   (smali/W/v.1.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.fossify.contacts  | izin sayısı: 9
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 32198
+Androguard ile DEX'te bulunan URL sayısı: 21
+   http://apache.org/xml/features/disallow-doctype-decl
+   http://apache.org/xml/features/nonvalidating/load-external-dtd
+   http://xml.org/sax/features/external-general-entities
+   http://xml.org/sax/features/external-parameter-entities
+   https://fossify.org/upgrade_to_pro
+   https://github.com/FossifyOrg
+   https://github.com/FossifyOrg/
+   https://github.com/google/gson/blob/main/Troubleshooting.md#
+   https://github.com/sponsors/FossifyOrg
+   https://goo.gle/compose-feedback
+   https://issuetracker.google.com/issues/new?component=413107&template=1096568
+   https://liberapay.com/naveensingh
+   https://opencollective.com/fossify/donate?interval=month&amount=20
+   https://paypal.me/naveen3singh
+   https://play.google.com/store/apps/details?id=
+   https://play.google.com/store/apps/dev?id=7297838378654322558
+   https://t.me/Fossify
+   https://www.fossify.org/policy/
+   https://www.patreon.com/naveen3singh
+   https://www.reddit.com/r/Fossify
+   https://youtrack.jetbrains.com/issue/KT-55980
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   [DOĞRULANDI] URL: https://github.com/FossifyOrg/
+   [DOĞRULANDI] URL: https://github.com/FossifyOrg
+   [DOĞRULANDI] URL: https://www.fossify.org/policy/
+   [DOĞRULANDI] URL: https://www.reddit.com/r/Fossify
+   [DOĞRULANDI] URL: https://t.me/Fossify
+   [DOĞRULANDI] URL: https://play.google.com/store/apps/details?id=
+   [DOĞRULANDI] URL: https://fossify.org/upgrade_to_pro
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.fossify.contacts_13.apk"
+   aapt dump permissions "org.fossify.contacts_13.apk"
+   apktool d -f "org.fossify.contacts_13.apk" -o "org.fossify.contacts_13_analiz"

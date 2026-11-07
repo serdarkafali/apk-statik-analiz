@@ -1,0 +1,36 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.fossify.filemanager_14.apk"
+  ],
+  "treeExpansionsV2": [],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.fossify.commons.extensions.FossifyKt",
+      "subPath": "0",
+      "caret": 696,
+      "view": {
+        "x": 0,
+        "y": 289
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.fossify.filemanager_14-d1964c803f8760d9542dc18ea12b8885",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "FossifyKt"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

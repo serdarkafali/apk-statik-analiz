@@ -1,0 +1,10 @@
+package: org.fossify.musicplayer
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.MODIFY_AUDIO_SETTINGS'
+uses-permission: name='android.permission.READ_MEDIA_AUDIO'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='32'
+uses-permission: name='org.fossify.android.permission.WRITE_GLOBAL_SETTINGS'
+permission: org.fossify.musicplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

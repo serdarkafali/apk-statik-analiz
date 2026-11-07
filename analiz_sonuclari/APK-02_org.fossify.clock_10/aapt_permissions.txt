@@ -1,0 +1,14 @@
+package: org.fossify.clock
+uses-permission: name='com.android.alarm.permission.SET_ALARM'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.USE_FULL_SCREEN_INTENT'
+uses-permission: name='android.permission.SCHEDULE_EXACT_ALARM' maxSdkVersion='32'
+uses-permission: name='android.permission.USE_EXACT_ALARM'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
+uses-permission: name='android.permission.SYSTEM_ALERT_WINDOW'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='org.fossify.android.permission.WRITE_GLOBAL_SETTINGS'
+permission: org.fossify.clock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

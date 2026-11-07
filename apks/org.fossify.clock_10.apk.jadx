@@ -1,0 +1,38 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.fossify.clock_10.apk"
+  ],
+  "treeExpansionsV2": [
+    "t:JResources"
+  ],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.fossify.clock.receivers.AlarmReceiver",
+      "subPath": "0",
+      "caret": 280,
+      "view": {
+        "x": 0,
+        "y": 0
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.fossify.clock_10-b10fd1d3631bb13abd12bc79829ee10e",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "AlarmReceiver"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

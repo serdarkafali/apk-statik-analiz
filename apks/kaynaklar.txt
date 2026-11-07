@@ -1,0 +1,18 @@
+F-Droid uygulamaları açık kaynak koddan derler ve kendi anahtarıyla imzalar.
+Bu yüzden ödevdeki "güvenilir APK" şartını karşılarlar. Hiçbiri 32 MB
+doğrudan yükleme limitinin üstünde değildir.
+
+Uygulama                                      Boyut     Kaynak
+org.fossify.clock_10.apk                      8.69 MB   Fossify Clock (F-Droid)
+org.fossify.filemanager_14.apk                9.57 MB   Fossify File Manager
+org.fossify.notes_13.apk                      9.09 MB   Fossify Notes
+org.fossify.calendar_23.apk                   7.82 MB   Fossify Calendar
+org.fossify.contacts_13.apk                   8.20 MB   Fossify Contacts
+org.fossify.voicerecorder_20.apk              6.99 MB   Fossify Voice Recorder
+org.fossify.musicplayer_17.apk               10.63 MB   Fossify Music Player
+org.secuso.privacyfriendlynotes_105.apk       8.09 MB   SECUSO / TU Darmstadt
+org.secuso.privacyfriendlydicer_101.apk       2.77 MB   SECUSO / TU Darmstadt
+org.secuso.privacyfriendlyruler_100.apk       6.11 MB   SECUSO / TU Darmstadt
+
+İndirme adresi kalıbı:
+https://f-droid.org/repo/<dosya-adı>

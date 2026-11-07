@@ -1,0 +1,68 @@
+APK-10: org.secuso.privacyfriendlyruler_100.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Ruler
+Paket adı    : org.secuso.privacyfriendlyruler
+versionName  : 1.1.4   versionCode: 100
+
+İzinler (1 adet):
+   - org.secuso.privacyfriendlyruler.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+
+Hassas / dikkat çeken izinler (0 adet):
+   Hassas izin tespit edilmedi.
+
+Bileşenler (Manifest):
+  ACTIVITY (6 adet)
+     - org.secuso.privacyfriendlyrulerapp.activities.SplashActivity  [exported=true]
+     - org.secuso.privacyfriendlyrulerapp.activities.RulerActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlyrulerapp.activities.AboutActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlyrulerapp.activities.SettingsActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlyrulerapp.activities.HelpActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlyrulerapp.activities.CalibrationActivity  [exported=belirtilmemiş]
+  ACTIVITY-ALIAS (0 adet)
+  SERVICE (0 adet)
+  RECEIVER (0 adet)
+  PROVIDER (1 adet)
+     - androidx.startup.InitializationProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 32 sınıf (0 tanesi uygulamanın kendi kodu)
+     - androidx.appcompat.widget.SuggestionsAdapter (kütüphane)   [smali: smali/androidx/appcompat/widget/SuggestionsAdapter.smali]
+     - androidx.core.app.NotificationManagerCompat (kütüphane)   [smali: smali/androidx/core/app/NotificationManagerCompat.smali]
+     - androidx.core.content.ContentResolverCompat (kütüphane)   [smali: smali/androidx/core/content/ContentResolverCompat.smali]
+     - androidx.core.content.ContentResolverCompat$Api16Impl (kütüphane)   [smali: smali/androidx/core/content/ContentResolverCompat$Api16Impl.smali]
+     - androidx.core.graphics.TypefaceCompatApi21Impl (kütüphane)   [smali: smali/androidx/core/graphics/TypefaceCompatApi21Impl.smali]
+  ContactsContract: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  HttpURLConnection: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 0 bulgu | kütüphanelerde: 1 bulgu
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://youtrack.jetbrains.com/issue/KT-55980   (smali/kotlin/jvm/internal/PropertyReference.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.secuso.privacyfriendlyruler  | izin sayısı: 1
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 54965
+Androguard ile DEX'te bulunan URL sayısı: 1
+   https://youtrack.jetbrains.com/issue/KT-55980
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.secuso.privacyfriendlyruler_100.apk"
+   aapt dump permissions "org.secuso.privacyfriendlyruler_100.apk"
+   apktool d -f "org.secuso.privacyfriendlyruler_100.apk" -o "org.secuso.privacyfriendlyruler_100_analiz"

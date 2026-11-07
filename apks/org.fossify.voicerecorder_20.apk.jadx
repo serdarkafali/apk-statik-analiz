@@ -1,0 +1,36 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.fossify.voicerecorder_20.apk"
+  ],
+  "treeExpansionsV2": [],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.fossify.voicerecorder.services.RecorderService",
+      "subPath": "0",
+      "caret": 12489,
+      "view": {
+        "x": 0,
+        "y": 2810
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.fossify.voicerecorder_20-c3d7e9ccd67898dfd2a279b4aca892ca",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "RecorderService"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

@@ -1,0 +1,11 @@
+package: org.fossify.contacts
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.READ_CONTACTS'
+uses-permission: name='android.permission.WRITE_CONTACTS'
+uses-permission: name='android.permission.GET_ACCOUNTS'
+uses-permission: name='android.permission.READ_SYNC_SETTINGS'
+uses-permission: name='android.permission.CALL_PHONE'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'
+uses-permission: name='org.fossify.android.permission.WRITE_GLOBAL_SETTINGS'
+permission: org.fossify.contacts.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

@@ -1,0 +1,36 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.secuso.privacyfriendlynotes_105.apk"
+  ],
+  "treeExpansionsV2": [],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.secuso.privacyfriendlynotes.receiver.NotificationEventsReceiver",
+      "subPath": "0",
+      "caret": 1037,
+      "view": {
+        "x": 6,
+        "y": 53
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.secuso.privacyfriendlynotes_105-f1f3d651fb68e50ceefcfea5ab9cc609",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "NotificationEventsReceiver"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

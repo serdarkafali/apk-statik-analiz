@@ -1,0 +1,165 @@
+APK-07: org.fossify.voicerecorder_20.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Voice Recorder
+Paket adı    : org.fossify.voicerecorder
+versionName  : 1.7.3   versionCode: 20
+
+İzinler (7 adet):
+   - android.permission.FOREGROUND_SERVICE
+   - android.permission.FOREGROUND_SERVICE_MICROPHONE
+   - android.permission.POST_NOTIFICATIONS
+   - android.permission.RECORD_AUDIO
+   - android.permission.WAKE_LOCK
+   - android.permission.WRITE_EXTERNAL_STORAGE
+   - org.fossify.android.permission.WRITE_GLOBAL_SETTINGS
+
+Hassas / dikkat çeken izinler (3 adet):
+   ! android.permission.FOREGROUND_SERVICE  -> Ön plan servisi (uzun süre arka planda çalışma)
+   ! android.permission.RECORD_AUDIO  -> Mikrofon ile ses kaydı
+   ! android.permission.WRITE_EXTERNAL_STORAGE  -> Depolamaya yazma
+
+Bileşenler (Manifest):
+  ACTIVITY (13 adet)
+     - org.fossify.voicerecorder.activities.WidgetRecordDisplayConfigureActivity  [exported=true]
+     - org.fossify.voicerecorder.activities.BackgroundRecordActivity  [exported=false]
+     - org.fossify.voicerecorder.activities.SplashActivity  [exported=false]
+     - org.fossify.voicerecorder.activities.MainActivity  [exported=true]
+     - org.fossify.voicerecorder.activities.SettingsActivity  [exported=false]
+     - org.fossify.commons.activities.AboutActivity  [exported=false]
+     - org.fossify.commons.activities.CustomizationActivity  [exported=false]
+     - org.fossify.commons.activities.ContributorsActivity  [exported=false]
+     - org.fossify.commons.activities.FAQActivity  [exported=false]
+     - org.fossify.commons.activities.LicenseActivity  [exported=false]
+     - org.fossify.commons.activities.ManageBlockedNumbersActivity  [exported=false]
+     - org.fossify.commons.activities.DonationActivity  [exported=false]
+     - org.fossify.commons.activities.AppLockActivity  [exported=false]
+  ACTIVITY-ALIAS (19 adet)
+     - org.fossify.voicerecorder.activities.SplashActivity.Grey_black  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Blue_grey  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Brown  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Deep_orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Amber  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Yellow  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Lime  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Light_green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Teal  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Cyan  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Light_blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Indigo  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Deep_purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Pink  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.voicerecorder.activities.SplashActivity.Red  [exported=true]
+         actions: ['android.intent.action.MAIN']
+  SERVICE (2 adet)
+     - org.fossify.voicerecorder.services.RecorderService  [exported=false]  <-- arka plan bileşeni
+         actions: ['org.fossify.voicerecorder.action.GET_RECORDER_INFO', 'org.fossify.voicerecorder.action.STOP_AMPLITUDE_UPDATE', 'org.fossify.voicerecorder.action.TOGGLE_PAUSE']
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+  RECEIVER (3 adet)
+     - org.fossify.voicerecorder.helpers.MyWidgetRecordDisplayProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE']
+     - org.fossify.commons.receivers.FossifyBroadcastReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['org.fossify.android.GLOBAL_CONFIG_UPDATED']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (2 adet)
+     - androidx.core.content.FileProvider  [exported=false] (kütüphane)
+     - androidx.startup.InitializationProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 48 sınıf (2 tanesi uygulamanın kendi kodu)
+     - org.fossify.commons.activities.CustomizationActivity   [smali: smali/org/fossify/commons/activities/CustomizationActivity.smali]
+     - org.fossify.voicerecorder.services.RecorderService   [smali: smali/org/fossify/voicerecorder/services/RecorderService.smali]
+  ContactsContract: toplam 4 sınıf (0 tanesi uygulamanın kendi kodu)
+     - i11 (kütüphane)   [smali: smali/i11.smali]
+     - td1 (kütüphane)   [smali: smali/td1.smali]
+     - w40 (kütüphane)   [smali: smali/w40.smali]
+     - x4 (kütüphane)   [smali: smali/x4.smali]
+  HttpURLConnection: toplam 1 sınıf (0 tanesi uygulamanın kendi kodu)
+     - dz0 (kütüphane)   [smali: smali/dz0.smali]
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 0 bulgu | kütüphanelerde: 21 bulgu
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://youtrack.jetbrains.com/issue/KT-55980   (smali/an1.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#duplicate-fields   (smali/b42.smali)
+   [URL] https://play.google.com/store/apps/dev?id=7297838378654322558   (smali/f00.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#type-token-raw   (smali/gx2.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#typetoken-type-variable   (smali/gx2.smali)
+   [URL] https://play.google.com/store/apps/details?id=   (smali/h5.smali)
+   [URL] https://github.com/FossifyOrg/   (smali/i.smali)
+   [URL] https://www.fossify.org/policy/   (smali/i.smali)
+   [URL] https://t.me/Fossify   (smali/i.smali)
+   [URL] https://www.reddit.com/r/Fossify   (smali/i.smali)
+   [URL] https://github.com/FossifyOrg   (smali/i.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#r8-abstract-class   (smali/i11.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#java-lang-class-unsupported   (smali/jw2.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json   (smali/p41.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#   (smali/p41.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.fossify.voicerecorder  | izin sayısı: 7
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 26167
+Androguard ile DEX'te bulunan URL sayısı: 21
+   https://github.com/FossifyOrg
+   https://github.com/FossifyOrg/
+   https://github.com/google/gson/blob/main/Troubleshooting.md#
+   https://github.com/google/gson/blob/main/Troubleshooting.md#duplicate-fields
+   https://github.com/google/gson/blob/main/Troubleshooting.md#java-lang-class-unsupported
+   https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+   https://github.com/google/gson/blob/main/Troubleshooting.md#r8-abstract-class
+   https://github.com/google/gson/blob/main/Troubleshooting.md#type-token-raw
+   https://github.com/google/gson/blob/main/Troubleshooting.md#typetoken-type-variable
+   https://github.com/sponsors/FossifyOrg
+   https://goo.gle/compose-feedback
+   https://liberapay.com/naveensingh
+   https://opencollective.com/fossify/donate?interval=month&amount=20
+   https://paypal.me/naveen3singh
+   https://play.google.com/store/apps/details?id=
+   https://play.google.com/store/apps/dev?id=7297838378654322558
+   https://t.me/Fossify
+   https://www.fossify.org/policy/
+   https://www.patreon.com/naveen3singh
+   https://www.reddit.com/r/Fossify
+   https://youtrack.jetbrains.com/issue/KT-55980
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.fossify.voicerecorder_20.apk"
+   aapt dump permissions "org.fossify.voicerecorder_20.apk"
+   apktool d -f "org.fossify.voicerecorder_20.apk" -o "org.fossify.voicerecorder_20_analiz"

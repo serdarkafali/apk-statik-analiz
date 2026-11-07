@@ -1,0 +1,20 @@
+# Python / IDE
+.venv/
+__pycache__/
+*.pyc
+.idea/
+
+# APK dosyaları (F-Droid'den indirilebilir, bkz. apks/kaynaklar.txt)
+apks/*.apk
+
+# apktool çıktıları çok büyük; script tekrar çalıştırılınca oluşur
+analiz_sonuclari/*/apktool_out/
+
+# Taslak / kişisel dosyalar
+apk_analiz_eski.py
+*.docx
+~$*
+APK_Statik_Analiz_Raporu_SON.pdf
+
+# Rapor (kişisel bilgi içeriyor)
+*.pdf

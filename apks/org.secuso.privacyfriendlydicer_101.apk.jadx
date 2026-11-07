@@ -1,0 +1,36 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.secuso.privacyfriendlydicer_101.apk"
+  ],
+  "treeExpansionsV2": [],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.secuso.privacyfriendlydicer.sensors.ShakeListener",
+      "subPath": "0",
+      "caret": 1129,
+      "view": {
+        "x": 0,
+        "y": 155
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.secuso.privacyfriendlydicer_101-e617a652e275c51bf8ff8d0b79b875c2",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "ShakeListener"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

@@ -1,0 +1,187 @@
+APK-05: org.fossify.musicplayer_17.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Music Player
+Paket adı    : org.fossify.musicplayer
+versionName  : 1.8.4   versionCode: 17
+
+İzinler (8 adet):
+   - android.permission.FOREGROUND_SERVICE
+   - android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+   - android.permission.MODIFY_AUDIO_SETTINGS
+   - android.permission.POST_NOTIFICATIONS
+   - android.permission.READ_MEDIA_AUDIO
+   - android.permission.WAKE_LOCK
+   - android.permission.WRITE_EXTERNAL_STORAGE
+   - org.fossify.android.permission.WRITE_GLOBAL_SETTINGS
+
+Hassas / dikkat çeken izinler (2 adet):
+   ! android.permission.FOREGROUND_SERVICE  -> Ön plan servisi (uzun süre arka planda çalışma)
+   ! android.permission.WRITE_EXTERNAL_STORAGE  -> Depolamaya yazma
+
+Bileşenler (Manifest):
+  ACTIVITY (19 adet)
+     - org.fossify.musicplayer.activities.SplashActivity  [exported=false]
+     - org.fossify.musicplayer.activities.MainActivity  [exported=true]
+     - org.fossify.musicplayer.activities.WidgetConfigureActivity  [exported=true]
+     - org.fossify.commons.activities.AboutActivity  [exported=false]
+     - org.fossify.commons.activities.CustomizationActivity  [exported=false]
+     - org.fossify.musicplayer.activities.SettingsActivity  [exported=true]
+     - org.fossify.musicplayer.activities.ExcludedFoldersActivity  [exported=false]
+     - org.fossify.musicplayer.activities.EqualizerActivity  [exported=false]
+     - org.fossify.musicplayer.activities.AlbumsActivity  [exported=false]
+     - org.fossify.musicplayer.activities.TracksActivity  [exported=false]
+     - org.fossify.musicplayer.activities.TrackActivity  [exported=true]
+     - org.fossify.musicplayer.activities.QueueActivity  [exported=false]
+     - org.fossify.commons.activities.ContributorsActivity  [exported=false]
+     - org.fossify.commons.activities.FAQActivity  [exported=false]
+     - org.fossify.commons.activities.LicenseActivity  [exported=false]
+     - org.fossify.commons.activities.ManageBlockedNumbersActivity  [exported=false]
+     - org.fossify.commons.activities.DonationActivity  [exported=false]
+     - org.fossify.commons.activities.AppLockActivity  [exported=false]
+     - androidx.media3.session.BluetoothValidationActivity  [exported=true] (kütüphane)
+  ACTIVITY-ALIAS (19 adet)
+     - org.fossify.musicplayer.activities.SplashActivity.Grey_black  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Blue_grey  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Brown  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Deep_orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Amber  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Yellow  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Lime  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Light_green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Teal  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Cyan  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Light_blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Indigo  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Deep_purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Pink  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.musicplayer.activities.SplashActivity.Red  [exported=true]
+         actions: ['android.intent.action.MAIN']
+  SERVICE (2 adet)
+     - org.fossify.musicplayer.playback.PlaybackService  [exported=true]  <-- arka plan bileşeni
+         actions: ['androidx.media3.session.MediaLibraryService', 'android.media.browse.MediaBrowserService']
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+  RECEIVER (4 adet)
+     - org.fossify.musicplayer.helpers.MyWidgetProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE']
+     - androidx.media3.session.MediaButtonReceiver  [exported=true] (kütüphane)
+         actions: ['android.intent.action.MEDIA_BUTTON']
+     - org.fossify.commons.receivers.FossifyBroadcastReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['org.fossify.android.GLOBAL_CONFIG_UPDATED']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (2 adet)
+     - androidx.core.content.FileProvider  [exported=false] (kütüphane)
+     - androidx.startup.InitializationProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 60 sınıf (3 tanesi uygulamanın kendi kodu)
+     - org.fossify.commons.activities.CustomizationActivity   [smali: smali/org/fossify/commons/activities/CustomizationActivity.smali]
+     - org.fossify.musicplayer.activities.MainActivity   [smali: smali/org/fossify/musicplayer/activities/MainActivity.smali]
+     - org.fossify.musicplayer.activities.TracksActivity   [smali: smali/org/fossify/musicplayer/activities/TracksActivity.smali]
+  ContactsContract: toplam 4 sınıf (0 tanesi uygulamanın kendi kodu)
+     - ir2 (kütüphane)   [smali: smali/ir2.smali]
+     - u5 (kütüphane)   [smali: smali/u5.smali]
+     - x6 (kütüphane)   [smali: smali/x6.smali]
+     - xb2 (kütüphane)   [smali: smali/xb2.smali]
+  HttpURLConnection: toplam 5 sınıf (0 tanesi uygulamanın kendi kodu)
+     - ct0 (kütüphane)   [smali: smali/ct0.smali]
+     - is0 (kütüphane)   [smali: smali/is0.smali]
+     - je2 (kütüphane)   [smali: smali/je2.smali]
+     - sv (kütüphane)   [smali: smali/sv.smali]
+     - vq1 (kütüphane)   [smali: smali/vq1.smali]
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 0 bulgu | kütüphanelerde: 36 bulgu
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json   (smali/c02.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#   (smali/c02.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#java-lang-class-unsupported   (smali/cz4.smali)
+   [URL] https://play.google.com/store/apps/details?id=   (smali/ds4.smali)
+   [URL] http://schemas.microsoft.com/DRM/2007/03/protocols/AcquireLicense   (smali/eq.smali)
+   [URL] https://github.com/FossifyOrg/   (smali/i.smali)
+   [URL] https://www.fossify.org/policy/   (smali/i.smali)
+   [URL] https://play.google.com/store/apps/dev?id=7297838378654322558   (smali/i.smali)
+   [URL] https://t.me/Fossify   (smali/i.smali)
+   [URL] https://www.reddit.com/r/Fossify   (smali/i.smali)
+   [URL] https://github.com/FossifyOrg   (smali/i.smali)
+   [URL] https://goo.gle/compose-feedback   (smali/nd0.smali)
+   [URL] http://g.co/dev/packagevisibility.   (smali/on3.smali)
+   [URL] https://x   (smali/pj1.smali)
+   [URL] https://default.url   (smali/pj1.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.fossify.musicplayer  | izin sayısı: 8
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 38023
+Androguard ile DEX'te bulunan URL sayısı: 37
+   http://g.co/dev/packagevisibility.
+   http://musicbrainz.org
+   http://schemas.microsoft.com/DRM/2007/03/protocols/AcquireLicense
+   http://www.id3.org/dummy/ufid.html
+   https://default.url
+   https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted
+   https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+   https://github.com/FossifyOrg
+   https://github.com/FossifyOrg/
+   https://github.com/androidx/media/issues/1730
+   https://github.com/google/gson/blob/main/Troubleshooting.md#
+   https://github.com/google/gson/blob/main/Troubleshooting.md#duplicate-fields
+   https://github.com/google/gson/blob/main/Troubleshooting.md#java-lang-class-unsupported
+   https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+   https://github.com/google/gson/blob/main/Troubleshooting.md#r8-abstract-class
+   https://github.com/google/gson/blob/main/Troubleshooting.md#type-token-raw
+   https://github.com/google/gson/blob/main/Troubleshooting.md#typetoken-type-variable
+   https://github.com/sponsors/FossifyOrg
+   https://goo.gle/compose-feedback
+   https://liberapay.com/naveensingh
+   https://opencollective.com/fossify/donate?interval=month&amount=20
+   https://paypal.me/naveen3singh
+   https://play.google.com/store/apps/details?id=
+   https://play.google.com/store/apps/dev?id=7297838378654322558
+   https://t.me/Fossify
+   https://www.fossify.org/policy/
+   https://www.patreon.com/naveen3singh
+   https://www.reddit.com/r/Fossify
+   https://www.slf4j.org/codes.html#ignoredBindings
+   https://www.slf4j.org/codes.html#multiple_bindings
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.fossify.musicplayer_17.apk"
+   aapt dump permissions "org.fossify.musicplayer_17.apk"
+   apktool d -f "org.fossify.musicplayer_17.apk" -o "org.fossify.musicplayer_17_analiz"

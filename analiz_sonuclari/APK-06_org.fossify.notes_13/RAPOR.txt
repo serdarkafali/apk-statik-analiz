@@ -1,0 +1,158 @@
+APK-06: org.fossify.notes_13.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Notes
+Paket adı    : org.fossify.notes
+versionName  : 1.7.0   versionCode: 13
+
+İzinler (6 adet):
+   - android.permission.RECEIVE_BOOT_COMPLETED
+   - android.permission.SCHEDULE_EXACT_ALARM
+   - android.permission.USE_FINGERPRINT
+   - android.permission.WAKE_LOCK
+   - android.permission.WRITE_EXTERNAL_STORAGE
+   - org.fossify.android.permission.WRITE_GLOBAL_SETTINGS
+
+Hassas / dikkat çeken izinler (2 adet):
+   ! android.permission.RECEIVE_BOOT_COMPLETED  -> Cihaz açılınca otomatik başlama
+   ! android.permission.WRITE_EXTERNAL_STORAGE  -> Depolamaya yazma
+
+Bileşenler (Manifest):
+  ACTIVITY (12 adet)
+     - org.fossify.notes.activities.SplashActivity  [exported=false]
+     - org.fossify.notes.activities.MainActivity  [exported=true]
+     - org.fossify.notes.activities.WidgetConfigureActivity  [exported=true]
+     - org.fossify.commons.activities.AboutActivity  [exported=false]
+     - org.fossify.commons.activities.CustomizationActivity  [exported=false]
+     - org.fossify.notes.activities.SettingsActivity  [exported=true]
+     - org.fossify.commons.activities.ContributorsActivity  [exported=false]
+     - org.fossify.commons.activities.FAQActivity  [exported=false]
+     - org.fossify.commons.activities.LicenseActivity  [exported=false]
+     - org.fossify.commons.activities.ManageBlockedNumbersActivity  [exported=false]
+     - org.fossify.commons.activities.DonationActivity  [exported=false]
+     - org.fossify.commons.activities.AppLockActivity  [exported=false]
+  ACTIVITY-ALIAS (19 adet)
+     - org.fossify.notes.activities.SplashActivity.Grey_black  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Blue_grey  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Brown  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Deep_orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Amber  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Yellow  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Lime  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Light_green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Teal  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Cyan  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Light_blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Indigo  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Deep_purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Pink  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.notes.activities.SplashActivity.Red  [exported=true]
+         actions: ['android.intent.action.MAIN']
+  SERVICE (2 adet)
+     - org.fossify.notes.services.WidgetService  [exported=true]  <-- arka plan bileşeni
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+  RECEIVER (5 adet)
+     - org.fossify.notes.helpers.MyWidgetProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE']
+     - org.fossify.notes.receivers.BootCompletedReceiver  [exported=true]  <-- arka plan bileşeni  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.QUICKBOOT_POWERON', 'com.htc.intent.action.QUICKBOOT_POWERON']
+         actions: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.QUICKBOOT_POWERON', 'com.htc.intent.action.QUICKBOOT_POWERON', 'android.intent.action.MY_PACKAGE_REPLACED']
+     - org.fossify.notes.receivers.AutomaticBackupReceiver  [exported=false]  <-- arka plan bileşeni
+     - org.fossify.commons.receivers.FossifyBroadcastReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['org.fossify.android.GLOBAL_CONFIG_UPDATED']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (1 adet)
+     - androidx.startup.InitializationProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 48 sınıf (3 tanesi uygulamanın kendi kodu)
+     - org.fossify.commons.activities.CustomizationActivity   [smali: smali/org/fossify/commons/activities/CustomizationActivity.smali]
+     - org.fossify.notes.activities.MainActivity   [smali: smali/org/fossify/notes/activities/MainActivity.smali]
+     - org.fossify.notes.models.Note   [smali: smali/org/fossify/notes/models/Note.smali]
+  ContactsContract: toplam 3 sınıf (0 tanesi uygulamanın kendi kodu)
+     - B5.e (kütüphane)   [smali: smali/B5/e.smali]
+     - V1.y (kütüphane)   [smali: smali/V1/y.smali]
+     - com.bumptech.glide.load.data.m (kütüphane)   [smali: smali/com/bumptech/glide/load/data/m.smali]
+  HttpURLConnection: toplam 1 sınıf (0 tanesi uygulamanın kendi kodu)
+     - com.bumptech.glide.load.data.j (kütüphane)   [smali: smali/com/bumptech/glide/load/data/j.smali]
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 0 bulgu | kütüphanelerde: 16 bulgu
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://fossify.org/upgrade_to_pro   (smali/A5/d.smali)
+   [URL] https://play.google.com/store/apps/dev?id=7297838378654322558   (smali/A5/n.smali)
+   [URL] https://play.google.com/store/apps/details?id=   (smali/C0/z.smali)
+   [URL] https://github.com/FossifyOrg/   (smali/J0/q.1.smali)
+   [URL] https://www.fossify.org/policy/   (smali/J0/q.1.smali)
+   [URL] https://t.me/Fossify   (smali/J0/q.1.smali)
+   [URL] https://www.reddit.com/r/Fossify   (smali/J0/q.1.smali)
+   [URL] https://github.com/FossifyOrg   (smali/J0/q.1.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#   (smali/T2/H.smali)
+   [URL] https://youtrack.jetbrains.com/issue/KT-55980   (smali/u4.1/m.smali)
+   [URL] https://goo.gle/compose-feedback   (smali/X/r.smali)
+   [URL] https://github.com/sponsors/FossifyOrg   (smali/Z4/p.smali)
+   [URL] https://liberapay.com/naveensingh   (smali/Z4/p.smali)
+   [URL] https://opencollective.com/fossify/donate?interval=month&amount=20   (smali/Z4/p.smali)
+   [URL] https://www.patreon.com/naveen3singh   (smali/Z4/p.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.fossify.notes  | izin sayısı: 6
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 22586
+Androguard ile DEX'te bulunan URL sayısı: 16
+   https://fossify.org/upgrade_to_pro
+   https://github.com/FossifyOrg
+   https://github.com/FossifyOrg/
+   https://github.com/google/gson/blob/main/Troubleshooting.md#
+   https://github.com/sponsors/FossifyOrg
+   https://goo.gle/compose-feedback
+   https://liberapay.com/naveensingh
+   https://opencollective.com/fossify/donate?interval=month&amount=20
+   https://paypal.me/naveen3singh
+   https://play.google.com/store/apps/details?id=
+   https://play.google.com/store/apps/dev?id=7297838378654322558
+   https://t.me/Fossify
+   https://www.fossify.org/policy/
+   https://www.patreon.com/naveen3singh
+   https://www.reddit.com/r/Fossify
+   https://youtrack.jetbrains.com/issue/KT-55980
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.fossify.notes_13.apk"
+   aapt dump permissions "org.fossify.notes_13.apk"
+   apktool d -f "org.fossify.notes_13.apk" -o "org.fossify.notes_13_analiz"

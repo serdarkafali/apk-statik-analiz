@@ -1,0 +1,96 @@
+APK-08: org.secuso.privacyfriendlydicer_101.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Dicer
+Paket adı    : org.secuso.privacyfriendlydicer
+versionName  : 2.0.0   versionCode: 101
+
+İzinler (2 adet):
+   - android.permission.VIBRATE
+   - org.secuso.privacyfriendlydicer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+
+Hassas / dikkat çeken izinler (0 adet):
+   Hassas izin tespit edilmedi.
+
+Bileşenler (Manifest):
+  ACTIVITY (9 adet)
+     - org.secuso.privacyfriendlydicer.ui.MainActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlydicer.ui.ManageDiceModesActivity  [exported=belirtilmemiş]
+     - org.secuso.privacyfriendlydicer.ui.DiceModeActivity  [exported=belirtilmemiş]
+     - org.secuso.pfacore.ui.activities.SplashActivity  [exported=true]
+     - org.secuso.pfacore.ui.activities.TutorialActivity  [exported=belirtilmemiş]
+     - org.secuso.pfacore.ui.activities.AboutActivity  [exported=belirtilmemiş]
+     - org.secuso.pfacore.ui.activities.HelpActivity  [exported=belirtilmemiş]
+     - org.secuso.pfacore.ui.activities.SettingsActivity  [exported=belirtilmemiş]
+     - org.secuso.pfacore.ui.activities.ErrorReportActivity  [exported=belirtilmemiş]
+  ACTIVITY-ALIAS (0 adet)
+  SERVICE (4 adet)
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+     - androidx.work.impl.background.systemalarm.SystemAlarmService  [exported=false] (kütüphane)
+     - androidx.work.impl.background.systemjob.SystemJobService  [exported=true] (kütüphane)
+     - androidx.work.impl.foreground.SystemForegroundService  [exported=false] (kütüphane)
+  RECEIVER (9 adet)
+     - androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver  [exported=false] (kütüphane)
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy  [exported=false] (kütüphane)
+         actions: ['android.intent.action.ACTION_POWER_CONNECTED', 'android.intent.action.ACTION_POWER_DISCONNECTED']
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy  [exported=false] (kütüphane)
+         actions: ['android.intent.action.BATTERY_OKAY', 'android.intent.action.BATTERY_LOW']
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy  [exported=false] (kütüphane)
+         actions: ['android.intent.action.DEVICE_STORAGE_LOW', 'android.intent.action.DEVICE_STORAGE_OK']
+     - androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy  [exported=false] (kütüphane)  <-- TETİKLEYİCİ: ['android.net.conn.CONNECTIVITY_CHANGE']
+         actions: ['android.net.conn.CONNECTIVITY_CHANGE']
+     - androidx.work.impl.background.systemalarm.RescheduleReceiver  [exported=false] (kütüphane)  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED']
+         actions: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.TIME_SET', 'android.intent.action.TIMEZONE_CHANGED']
+     - androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver  [exported=false] (kütüphane)
+         actions: ['androidx.work.impl.background.systemalarm.UpdateProxies']
+     - androidx.work.impl.diagnostics.DiagnosticsReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.work.diagnostics.REQUEST_DIAGNOSTICS']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (0 adet)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 9 sınıf (0 tanesi uygulamanın kendi kodu)
+     - androidx.appcompat.widget.SuggestionsAdapter (kütüphane)   [smali: smali/androidx/appcompat/widget/SuggestionsAdapter.smali]
+     - androidx.core.graphics.TypefaceCompatApi21Impl (kütüphane)   [smali: smali/androidx/core/graphics/TypefaceCompatApi21Impl.smali]
+     - androidx.core.graphics.TypefaceCompatApi26Impl (kütüphane)   [smali: smali/androidx/core/graphics/TypefaceCompatApi26Impl.smali]
+     - androidx.core.graphics.TypefaceCompatApi29Impl (kütüphane)   [smali: smali/androidx/core/graphics/TypefaceCompatApi29Impl.smali]
+     - androidx.core.graphics.TypefaceCompatBaseImpl (kütüphane)   [smali: smali/androidx/core/graphics/TypefaceCompatBaseImpl.smali]
+  ContactsContract: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  HttpURLConnection: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 0 bulgu | kütüphanelerde: 3 bulgu
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://issuetracker.google.com/issues/116541301   (smali/androidx/databinding/ViewDataBinding.smali)
+   [URL] https://developer.android.com/training/articles/direct-boot   (smali/androidx/work/impl/utils/ForceStopRunnable.smali)
+   [URL] https://youtrack.jetbrains.com/issue/KT-55980   (smali/kotlin/jvm/internal/MutablePropertyReference1Impl.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.secuso.privacyfriendlydicer  | izin sayısı: 2
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 17748
+Androguard ile DEX'te bulunan URL sayısı: 3
+   https://developer.android.com/training/articles/direct-boot
+   https://issuetracker.google.com/issues/116541301
+   https://youtrack.jetbrains.com/issue/KT-55980
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.secuso.privacyfriendlydicer_101.apk"
+   aapt dump permissions "org.secuso.privacyfriendlydicer_101.apk"
+   apktool d -f "org.secuso.privacyfriendlydicer_101.apk" -o "org.secuso.privacyfriendlydicer_101_analiz"

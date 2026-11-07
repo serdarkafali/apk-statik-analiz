@@ -1,0 +1,36 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.fossify.musicplayer_17.apk"
+  ],
+  "treeExpansionsV2": [],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.fossify.musicplayer.playback.PlaybackService",
+      "subPath": "0",
+      "caret": 3148,
+      "view": {
+        "x": 0,
+        "y": 1986
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.fossify.musicplayer_17-7b2d9f2590d6143d073d02459f1f00b6",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "PlaybackService"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

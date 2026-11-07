@@ -1,0 +1,198 @@
+APK-01: org.fossify.calendar_23.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Calendar
+Paket adı    : org.fossify.calendar
+versionName  : 1.12.0   versionCode: 23
+
+İzinler (12 adet):
+   - android.permission.FOREGROUND_SERVICE
+   - android.permission.POST_NOTIFICATIONS
+   - android.permission.READ_CALENDAR
+   - android.permission.READ_CONTACTS
+   - android.permission.RECEIVE_BOOT_COMPLETED
+   - android.permission.SCHEDULE_EXACT_ALARM
+   - android.permission.USE_EXACT_ALARM
+   - android.permission.VIBRATE
+   - android.permission.WAKE_LOCK
+   - android.permission.WRITE_CALENDAR
+   - android.permission.WRITE_EXTERNAL_STORAGE
+   - org.fossify.android.permission.WRITE_GLOBAL_SETTINGS
+
+Hassas / dikkat çeken izinler (6 adet):
+   ! android.permission.FOREGROUND_SERVICE  -> Ön plan servisi (uzun süre arka planda çalışma)
+   ! android.permission.READ_CALENDAR  -> Takvimi okuma
+   ! android.permission.READ_CONTACTS  -> Kişi listesine erişim
+   ! android.permission.RECEIVE_BOOT_COMPLETED  -> Cihaz açılınca otomatik başlama
+   ! android.permission.WRITE_CALENDAR  -> Takvime yazma
+   ! android.permission.WRITE_EXTERNAL_STORAGE  -> Depolamaya yazma
+
+Bileşenler (Manifest):
+  ACTIVITY (20 adet)
+     - org.fossify.calendar.activities.SplashActivity  [exported=belirtilmemiş]
+     - org.fossify.calendar.activities.MainActivity  [exported=true]
+     - org.fossify.calendar.activities.WidgetMonthlyConfigureActivity  [exported=true]
+     - org.fossify.calendar.activities.WidgetListConfigureActivity  [exported=true]
+     - org.fossify.calendar.activities.WidgetDateConfigureActivity  [exported=true]
+     - org.fossify.commons.activities.AboutActivity  [exported=false]
+     - org.fossify.commons.activities.CustomizationActivity  [exported=false]
+     - org.fossify.calendar.activities.EventActivity  [exported=true]
+     - org.fossify.calendar.activities.TaskActivity  [exported=false]
+     - org.fossify.calendar.activities.SelectTimeZoneActivity  [exported=false]
+     - org.fossify.calendar.activities.SettingsActivity  [exported=true]
+     - org.fossify.calendar.activities.ManageCalendarsActivity  [exported=false]
+     - org.fossify.calendar.activities.SnoozeReminderActivity  [exported=false]
+     - org.fossify.calendar.activities.CalendarPickerActivity  [exported=false]
+     - org.fossify.commons.activities.ContributorsActivity  [exported=false]
+     - org.fossify.commons.activities.FAQActivity  [exported=false]
+     - org.fossify.commons.activities.LicenseActivity  [exported=false]
+     - org.fossify.commons.activities.ManageBlockedNumbersActivity  [exported=false]
+     - org.fossify.commons.activities.DonationActivity  [exported=false]
+     - org.fossify.commons.activities.AppLockActivity  [exported=false]
+  ACTIVITY-ALIAS (19 adet)
+     - org.fossify.calendar.activities.SplashActivity.Grey_black  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Blue_grey  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Brown  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Deep_orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Amber  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Yellow  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Lime  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Light_green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Teal  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Cyan  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Light_blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Indigo  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Deep_purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Pink  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.calendar.activities.SplashActivity.Red  [exported=true]
+         actions: ['android.intent.action.MAIN']
+  SERVICE (8 adet)
+     - org.fossify.calendar.services.WidgetService  [exported=true]  <-- arka plan bileşeni
+     - org.fossify.calendar.services.WidgetServiceEmpty  [exported=true]  <-- arka plan bileşeni
+     - org.fossify.calendar.services.SnoozeService  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.calendar.services.MarkCompletedService  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.calendar.jobs.CalDAVUpdateListener  [exported=true]  <-- arka plan bileşeni
+     - androidx.work.impl.background.systemjob.SystemJobService  [exported=true] (kütüphane)
+     - androidx.work.impl.foreground.SystemForegroundService  [exported=false] (kütüphane)
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+  RECEIVER (13 adet)
+     - org.fossify.calendar.helpers.MyWidgetMonthlyProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE']
+     - org.fossify.calendar.helpers.MyWidgetListProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE']
+     - org.fossify.calendar.helpers.MyWidgetDateProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE']
+     - org.fossify.calendar.receivers.NotificationReceiver  [exported=false]  <-- arka plan bileşeni
+     - org.fossify.calendar.receivers.CalDAVSyncReceiver  [exported=false]  <-- arka plan bileşeni
+     - org.fossify.calendar.receivers.RescheduleEventsReceiver  [exported=true]  <-- arka plan bileşeni  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.QUICKBOOT_POWERON', 'com.htc.intent.action.QUICKBOOT_POWERON']
+         actions: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.MY_PACKAGE_REPLACED', 'android.intent.action.QUICKBOOT_POWERON', 'android.intent.action.TIMEZONE_CHANGED', 'android.intent.action.TIME_SET', 'com.htc.intent.action.QUICKBOOT_POWERON']
+     - org.fossify.calendar.receivers.AutomaticBackupReceiver  [exported=false]  <-- arka plan bileşeni
+     - org.fossify.calendar.receivers.DummyAlarmReceiver  [exported=false]  <-- arka plan bileşeni
+     - org.fossify.commons.receivers.FossifyBroadcastReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['org.fossify.android.GLOBAL_CONFIG_UPDATED']
+     - androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver  [exported=false] (kütüphane)
+     - androidx.work.impl.background.systemalarm.RescheduleReceiver  [exported=false] (kütüphane)  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED']
+         actions: ['android.intent.action.BOOT_COMPLETED']
+     - androidx.work.impl.diagnostics.DiagnosticsReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.work.diagnostics.REQUEST_DIAGNOSTICS']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (2 adet)
+     - androidx.core.content.FileProvider  [exported=false] (kütüphane)
+     - androidx.startup.InitializationProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 48 sınıf (2 tanesi uygulamanın kendi kodu)
+     - org.fossify.calendar.activities.SettingsActivity   [smali: smali/org/fossify/calendar/activities/SettingsActivity.smali]
+     - org.fossify.commons.activities.CustomizationActivity   [smali: smali/org/fossify/commons/activities/CustomizationActivity.smali]
+  ContactsContract: toplam 6 sınıf (1 tanesi uygulamanın kendi kodu)
+     - org.fossify.calendar.activities.MainActivity   [smali: smali/org/fossify/calendar/activities/MainActivity.smali]
+  HttpURLConnection: toplam 1 sınıf (0 tanesi uygulamanın kendi kodu)
+     - o51 (kütüphane)   [smali: smali/o51.smali]
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 0 bulgu | kütüphanelerde: 22 bulgu
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#java-lang-class-unsupported   (smali/bc3.smali)
+   [URL] https://developer.android.com/training/articles/direct-boot   (smali/by0.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#r8-abstract-class   (smali/c81.smali)
+   [URL] https://play.google.com/store/apps/dev?id=7297838378654322558   (smali/d4.smali)
+   [URL] https://github.com/sponsors/FossifyOrg   (smali/ei0.smali)
+   [URL] https://liberapay.com/naveensingh   (smali/ei0.smali)
+   [URL] https://opencollective.com/fossify/donate?interval=month&amount=20   (smali/ei0.smali)
+   [URL] https://www.patreon.com/naveen3singh   (smali/ei0.smali)
+   [URL] https://paypal.me/naveen3singh   (smali/ei0.smali)
+   [URL] https://goo.gle/compose-feedback   (smali/f10.smali)
+   [URL] https://github.com/FossifyOrg/   (smali/i.smali)
+   [URL] https://www.fossify.org/policy/   (smali/i.smali)
+   [URL] https://t.me/Fossify   (smali/i.smali)
+   [URL] https://www.reddit.com/r/Fossify   (smali/i.smali)
+   [URL] https://github.com/FossifyOrg   (smali/i.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.fossify.calendar  | izin sayısı: 12
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 24232
+Androguard ile DEX'te bulunan URL sayısı: 22
+   https://developer.android.com/training/articles/direct-boot
+   https://github.com/FossifyOrg
+   https://github.com/FossifyOrg/
+   https://github.com/google/gson/blob/main/Troubleshooting.md#
+   https://github.com/google/gson/blob/main/Troubleshooting.md#duplicate-fields
+   https://github.com/google/gson/blob/main/Troubleshooting.md#java-lang-class-unsupported
+   https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+   https://github.com/google/gson/blob/main/Troubleshooting.md#r8-abstract-class
+   https://github.com/google/gson/blob/main/Troubleshooting.md#type-token-raw
+   https://github.com/google/gson/blob/main/Troubleshooting.md#typetoken-type-variable
+   https://github.com/sponsors/FossifyOrg
+   https://goo.gle/compose-feedback
+   https://liberapay.com/naveensingh
+   https://opencollective.com/fossify/donate?interval=month&amount=20
+   https://paypal.me/naveen3singh
+   https://play.google.com/store/apps/details?id=
+   https://play.google.com/store/apps/dev?id=7297838378654322558
+   https://t.me/Fossify
+   https://www.fossify.org/policy/
+   https://www.patreon.com/naveen3singh
+   https://www.reddit.com/r/Fossify
+   https://youtrack.jetbrains.com/issue/KT-55980
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.fossify.calendar_23.apk"
+   aapt dump permissions "org.fossify.calendar_23.apk"
+   apktool d -f "org.fossify.calendar_23.apk" -o "org.fossify.calendar_23_analiz"

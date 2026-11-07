@@ -1,0 +1,8 @@
+package: org.fossify.filemanager
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='android.permission.MANAGE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='org.fossify.android.permission.WRITE_GLOBAL_SETTINGS'
+uses-permission: name='android.permission.USE_FINGERPRINT'
+permission: org.fossify.filemanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

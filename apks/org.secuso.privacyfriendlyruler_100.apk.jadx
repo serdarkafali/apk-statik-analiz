@@ -1,0 +1,36 @@
+{
+  "projectVersion": 2,
+  "files": [
+    "org.secuso.privacyfriendlyruler_100.apk"
+  ],
+  "treeExpansionsV2": [],
+  "codeData": {
+    "comments": [],
+    "renames": []
+  },
+  "openTabs": [
+    {
+      "type": "class",
+      "tabPath": "org.secuso.privacyfriendlyrulerapp.activities.RulerActivity",
+      "subPath": "0",
+      "caret": 1064,
+      "view": {
+        "x": 0,
+        "y": 108
+      },
+      "active": true,
+      "pinned": false,
+      "bookmarked": false,
+      "hidden": false,
+      "previewTab": false
+    }
+  ],
+  "cacheDir": "C:\\Users\\serda\\AppData\\Local\\skylot\\jadx\\cache\\projects\\org.secuso.privacyfriendlyruler_100-78a1ce55ebe197010ad4dec6f11c5405",
+  "enableLiveReload": false,
+  "searchHistory": [
+    "RulerActivity"
+  ],
+  "searchResourcesFilter": "$TEXT",
+  "searchResourcesSizeLimit": 0,
+  "pluginOptions": {}
+}

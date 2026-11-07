@@ -1,0 +1,180 @@
+APK-02: org.fossify.clock_10.apk
+======================================================================
+A. MANIFEST ANALİZİ
+Uygulama adı : Clock
+Paket adı    : org.fossify.clock
+versionName  : 1.6.0   versionCode: 10
+
+İzinler (12 adet):
+   - android.permission.FOREGROUND_SERVICE
+   - android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+   - android.permission.POST_NOTIFICATIONS
+   - android.permission.RECEIVE_BOOT_COMPLETED
+   - android.permission.SCHEDULE_EXACT_ALARM
+   - android.permission.SYSTEM_ALERT_WINDOW
+   - android.permission.USE_EXACT_ALARM
+   - android.permission.USE_FULL_SCREEN_INTENT
+   - android.permission.VIBRATE
+   - android.permission.WAKE_LOCK
+   - com.android.alarm.permission.SET_ALARM
+   - org.fossify.android.permission.WRITE_GLOBAL_SETTINGS
+
+Hassas / dikkat çeken izinler (4 adet):
+   ! android.permission.FOREGROUND_SERVICE  -> Ön plan servisi (uzun süre arka planda çalışma)
+   ! android.permission.RECEIVE_BOOT_COMPLETED  -> Cihaz açılınca otomatik başlama
+   ! android.permission.SYSTEM_ALERT_WINDOW  -> Diğer uygulamaların üstünde pencere açma (overlay/phishing riski)
+   ! android.permission.USE_FULL_SCREEN_INTENT  -> Tam ekran bildirim
+
+Bileşenler (Manifest):
+  ACTIVITY (16 adet)
+     - org.fossify.clock.activities.SplashActivity  [exported=true]
+     - org.fossify.clock.activities.IntentHandlerActivity  [exported=false]
+     - org.fossify.clock.activities.MainActivity  [exported=false]
+     - org.fossify.clock.activities.AlarmActivity  [exported=false]
+     - org.fossify.clock.activities.SettingsActivity  [exported=true]
+     - org.fossify.commons.activities.AboutActivity  [exported=false]
+     - org.fossify.commons.activities.CustomizationActivity  [exported=false]
+     - org.fossify.clock.activities.SnoozeReminderActivity  [exported=false]
+     - org.fossify.clock.activities.WidgetDigitalConfigureActivity  [exported=true]
+     - org.fossify.clock.activities.WidgetAnalogueConfigureActivity  [exported=true]
+     - org.fossify.commons.activities.ContributorsActivity  [exported=false]
+     - org.fossify.commons.activities.FAQActivity  [exported=false]
+     - org.fossify.commons.activities.LicenseActivity  [exported=false]
+     - org.fossify.commons.activities.ManageBlockedNumbersActivity  [exported=false]
+     - org.fossify.commons.activities.DonationActivity  [exported=false]
+     - org.fossify.commons.activities.AppLockActivity  [exported=false]
+  ACTIVITY-ALIAS (19 adet)
+     - org.fossify.clock.activities.SplashActivity.Grey_black  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Blue_grey  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Brown  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Deep_orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Orange  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Amber  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Yellow  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Lime  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Light_green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Green  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Teal  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Cyan  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Light_blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Blue  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Indigo  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Deep_purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Purple  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Pink  [exported=true]
+         actions: ['android.intent.action.MAIN']
+     - org.fossify.clock.activities.SplashActivity.Red  [exported=true]
+         actions: ['android.intent.action.MAIN']
+  SERVICE (5 adet)
+     - org.fossify.clock.services.AlarmService  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.services.SnoozeService  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.services.TimerService  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.services.StopwatchService  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - androidx.room.MultiInstanceInvalidationService  [exported=false] (kütüphane)
+  RECEIVER (11 adet)
+     - org.fossify.clock.receivers.AlarmReceiver  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.receivers.HideTimerReceiver  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.receivers.StopAlarmReceiver  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.receivers.SkipUpcomingAlarmReceiver  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.receivers.UpcomingAlarmReceiver  [exported=belirtilmemiş]  <-- arka plan bileşeni
+     - org.fossify.clock.receivers.RescheduleAlarmsReceiver  [exported=true]  <-- arka plan bileşeni  <-- TETİKLEYİCİ: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.QUICKBOOT_POWERON', 'com.htc.intent.action.QUICKBOOT_POWERON']
+         actions: ['android.intent.action.BOOT_COMPLETED', 'android.intent.action.MY_PACKAGE_REPLACED', 'android.intent.action.QUICKBOOT_POWERON', 'android.intent.action.TIMEZONE_CHANGED', 'android.intent.action.TIME_SET', 'com.htc.intent.action.QUICKBOOT_POWERON']
+     - org.fossify.clock.helpers.MyDigitalTimeWidgetProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE', 'android.appwidget.action.APPWIDGET_ENABLED']
+     - org.fossify.clock.helpers.MyAnalogueTimeWidgetProvider  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.appwidget.action.APPWIDGET_UPDATE', 'android.appwidget.action.APPWIDGET_ENABLED']
+     - org.fossify.clock.receivers.UpdateWidgetReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['android.intent.action.TIME_SET', 'android.intent.action.TIMEZONE_CHANGED', 'android.app.action.NEXT_ALARM_CLOCK_CHANGED']
+     - org.fossify.commons.receivers.FossifyBroadcastReceiver  [exported=true]  <-- arka plan bileşeni
+         actions: ['org.fossify.android.GLOBAL_CONFIG_UPDATED']
+     - androidx.profileinstaller.ProfileInstallReceiver  [exported=true] (kütüphane)
+         actions: ['androidx.profileinstaller.action.INSTALL_PROFILE', 'androidx.profileinstaller.action.SKIP_FILE', 'androidx.profileinstaller.action.SAVE_PROFILE', 'androidx.profileinstaller.action.BENCHMARK_OPERATION']
+  PROVIDER (1 adet)
+     - androidx.startup.InitializationProvider  [exported=false] (kütüphane)
+
+======================================================================
+B. ŞÜPHELİ API KULLANIMLARI (jadx'te bu sınıfları aç)
+  SmsManager: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+  ContentResolver: toplam 30 sınıf (2 tanesi uygulamanın kendi kodu)
+     - org.fossify.clock.activities.MainActivity   [smali: smali/org/fossify/clock/activities/MainActivity.smali]
+     - org.fossify.commons.activities.CustomizationActivity   [smali: smali/org/fossify/commons/activities/CustomizationActivity.smali]
+  ContactsContract: toplam 3 sınıf (0 tanesi uygulamanın kendi kodu)
+     - A5.p0 (kütüphane)   [smali: smali/A5/p0.smali]
+     - M.p (kütüphane)   [smali: smali/M/p.smali]
+     - com.bumptech.glide.load.data.n (kütüphane)   [smali: smali/com/bumptech/glide/load/data/n.smali]
+  HttpURLConnection: toplam 1 sınıf (0 tanesi uygulamanın kendi kodu)
+     - com.bumptech.glide.load.data.k (kütüphane)   [smali: smali/com/bumptech/glide/load/data/k.smali]
+  OkHttp: toplam 0 sınıf (0 tanesi uygulamanın kendi kodu)
+     Kullanım tespit edilmedi.
+
+======================================================================
+C. SMALI const-string BULGULARI
+  Uygulama kodunda: 0 bulgu | kütüphanelerde: 16 bulgu
+  Kütüphanelerdeki URL'ler (ilk 15, genelde normal):
+   [URL] https://play.google.com/store/apps/details?id=   (smali/A2/x.smali)
+   [URL] https://github.com/google/gson/blob/main/Troubleshooting.md#   (smali/a4.1/a.smali)
+   [URL] https://github.com/FossifyOrg/   (smali/H5/b.1.smali)
+   [URL] https://www.fossify.org/policy/   (smali/H5/b.1.smali)
+   [URL] https://play.google.com/store/apps/dev?id=7297838378654322558   (smali/H5/b.1.smali)
+   [URL] https://t.me/Fossify   (smali/H5/b.1.smali)
+   [URL] https://www.reddit.com/r/Fossify   (smali/H5/b.1.smali)
+   [URL] https://github.com/FossifyOrg   (smali/H5/b.1.smali)
+   [URL] https://fossify.org/upgrade_to_pro   (smali/H5/e.1.smali)
+   [URL] https://github.com/sponsors/FossifyOrg   (smali/t5/m.smali)
+   [URL] https://liberapay.com/naveensingh   (smali/t5/m.smali)
+   [URL] https://opencollective.com/fossify/donate?interval=month&amount=20   (smali/t5/m.smali)
+   [URL] https://www.patreon.com/naveen3singh   (smali/t5/m.smali)
+   [URL] https://paypal.me/naveen3singh   (smali/t5/m.smali)
+   [URL] https://goo.gle/compose-feedback   (smali/X/q.1.smali)
+
+  FLAG sonucu: Flag veya gizlenmiş veri tespit edilemedi.
+
+======================================================================
+GÖREV 3.3 - ANDROGUARD DOĞRULAMA
+Androguard paket adı: org.fossify.clock  | izin sayısı: 12
+İzin doğrulaması: aapt ve Androguard izin listeleri BİREBİR AYNI.
+DEX içindeki toplam metin sayısı: 22431
+Androguard ile DEX'te bulunan URL sayısı: 16
+   https://fossify.org/upgrade_to_pro
+   https://github.com/FossifyOrg
+   https://github.com/FossifyOrg/
+   https://github.com/google/gson/blob/main/Troubleshooting.md#
+   https://github.com/sponsors/FossifyOrg
+   https://goo.gle/compose-feedback
+   https://liberapay.com/naveensingh
+   https://opencollective.com/fossify/donate?interval=month&amount=20
+   https://paypal.me/naveen3singh
+   https://play.google.com/store/apps/details?id=
+   https://play.google.com/store/apps/dev?id=7297838378654322558
+   https://t.me/Fossify
+   https://www.fossify.org/policy/
+   https://www.patreon.com/naveen3singh
+   https://www.reddit.com/r/Fossify
+   https://youtrack.jetbrains.com/issue/KT-55980
+DEX'te FLAG ifadesi: yok
+Smali bulgularının DEX'te doğrulanması:
+   (smali'de uygulama koduna ait şüpheli metin yoktu)
+
+======================================================================
+SS İÇİN KOMUTLAR (PowerShell'de apks klasöründe çalıştır):
+   aapt dump badging "org.fossify.clock_10.apk"
+   aapt dump permissions "org.fossify.clock_10.apk"
+   apktool d -f "org.fossify.clock_10.apk" -o "org.fossify.clock_10_analiz"
